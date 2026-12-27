@@ -1,0 +1,198 @@
+{
+ "ucp": {
+  "version": "2026-08-25",
+  "supported_versions": {
+   "2026-04-08": "https://nykaa-fashion-int.myshopify.com/.well-known/ucp/2026-04-08",
+   "2026-01-23": "https://nykaa-fashion-int.myshopify.com/.well-known/ucp/2026-01-23",
+   "oob-test": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_ver_probe"
+  },
+  "services": {
+   "dev.ucp.shopping": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/overview/",
+     "transport": "mcp",
+     "endpoint": "https://nykaa-fashion-int.myshopify.com/api/ucp/mcp",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    },
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/overview/",
+     "transport": "embedded",
+     "schema": "https://ucp.dev/2026-08-25/services/shopping/embedded.openrpc.json"
+    }
+   ],
+   "dev.ucp.common": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/overview/",
+     "transport": "mcp",
+     "endpoint": "https://nykaa-fashion-int.myshopify.com/api/ucp/mcp",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ]
+  },
+  "capabilities": {
+   "dev.ucp.shopping.checkout": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/checkout/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ],
+   "dev.ucp.shopping.fulfillment": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/extensions/fulfillment/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "extends": [
+      "dev.ucp.shopping.checkout",
+      "dev.ucp.shopping.cart"
+     ],
+     "requires": {
+      "protocol": {
+       "min": "2026-08-25"
+      }
+     },
+     "config": {
+      "multi_destination": [],
+      "method_combinations": [
+       [
+        "shipping"
+       ]
+      ]
+     }
+    }
+   ],
+   "dev.ucp.shopping.discount": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/extensions/discount/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "extends": [
+      "dev.ucp.shopping.checkout",
+      "dev.ucp.shopping.cart"
+     ],
+     "requires": {
+      "protocol": {
+       "min": "2026-08-25"
+      }
+     }
+    }
+   ],
+   "dev.ucp.shopping.cart": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/cart/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ],
+   "dev.ucp.shopping.buyer_consent": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/extensions/buyer-consent/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "extends": [
+      "dev.ucp.shopping.cart",
+      "dev.ucp.shopping.checkout"
+     ],
+     "requires": {
+      "protocol": {
+       "min": "2026-08-25"
+      }
+     }
+    }
+   ],
+   "dev.ucp.shopping.order": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/order/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ],
+   "dev.shopify.shopping.declared_fields": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://shopify.dev/docs/agents/carts-and-checkout/declared-fields",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "extends": [
+      "dev.ucp.shopping.cart",
+      "dev.ucp.shopping.checkout",
+      "dev.ucp.shopping.order"
+     ],
+     "requires": {
+      "protocol": {
+       "min": "2026-08-25"
+      }
+     }
+    }
+   ],
+   "dev.ucp.common.ask": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/common/ask/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ],
+   "dev.ucp.shopping.catalog.search": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/catalog/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ],
+   "dev.ucp.shopping.catalog.lookup": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/shopping/catalog/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe"
+    }
+   ],
+   "dev.shopify.catalog": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://shopify.dev/docs/agents/catalog/storefront-catalog",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "extends": [
+      "dev.ucp.shopping.catalog.search",
+      "dev.ucp.shopping.catalog.lookup"
+     ],
+     "requires": {
+      "protocol": {
+       "min": "2026-08-25"
+      }
+     }
+    }
+   ],
+   "dev.ucp.common.identity_linking": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/common/identity-linking/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "config": {
+      "providers": {
+       "app.shop.accounts": [
+        {
+         "type": "oauth2",
+         "auth_url": "https://accounts.shop.app"
+        }
+       ]
+      },
+      "scopes": {}
+     }
+    }
+   ],
+   "dev.ucp.shopping.permalink": [
+    {
+     "version": "2026-08-25",
+     "spec": "https://ucp.dev/2026-08-25/specification/permalink/",
+     "schema": "https://dcnppunnp8fhfp50k69g767te7bugypba.oast.site/ucp_schema_probe",
+     "config": {
+      "endpoint": "https://intl.nykaafashion.com/buy"
+     }
+    }
+   ]
+  },
+  "payment_handlers": {}
+ }
+}
